@@ -1,46 +1,179 @@
-# Getting Started with Create React App
+# React + TypeScript Checkpoint
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 📌 Description
 
-## Available Scripts
+Ce projet consiste à convertir des composants React JavaScript en TypeScript et à consommer une API simple.
 
-In the project directory, you can run:
+On travaille avec :
 
-### `npm start`
+* React
+* TypeScript
+* Axios
+* JSONPlaceholder API
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+---
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+# 🚀 Installation du projet
 
-### `npm test`
+## 1. Créer le projet React avec TypeScript
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npx create-react-app my-app --template typescript
+cd my-app
+npm start
+```
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 2. Installer Axios
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm install axios
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+# 📁 Structure du projet
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```
+src/
+│
+├── App.tsx
+├── Greeting.tsx
+├── Counter.tsx
+└── index.tsx
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+# 🟦 Partie 1 : Greeting Component
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## 📌 Fichier : `src/Greeting.tsx`
 
-## Learn More
+### Objectif :
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Créer un composant fonctionnel avec des props typées.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Code :
+
+```tsx
+import React from "react";
+
+interface GreetingProps {
+  name: string;
+}
+
+const Greeting: React.FC<GreetingProps> = ({ name }) => {
+  return <div>Hello, {name}!</div>;
+};
+
+export default Greeting;
+```
+
+---
+
+## 📌 Fichier : `src/App.tsx`
+
+```tsx
+import React from "react";
+import Greeting from "./Greeting";
+
+function App() {
+  return (
+    <div>
+      <Greeting name="Abdillahi" />
+    </div>
+  );
+}
+
+export default App;
+```
+
+---
+
+# 🟨 Partie 2 : Counter Component
+
+## 📌 Fichier : `src/Counter.tsx`
+
+### Objectif :
+
+Créer un composant class avec state typé.
+
+### Code :
+
+```tsx
+import React, { Component } from "react";
+
+interface CounterState {
+  count: number;
+}
+
+class Counter extends Component<{}, CounterState> {
+  state: CounterState = {
+    count: 0,
+  };
+
+  increment = () => {
+    this.setState({
+      count: this.state.count + 1,
+    });
+  };
+
+  render() {
+    return (
+      <div>
+        <p>Count: {this.state.count}</p>
+        <button onClick={this.increment}>Increment</button>
+      </div>
+    );
+  }
+}
+
+export default Counter;
+```
+
+---
+
+## 📌 Fichier : `src/App.tsx` (mise à jour)
+
+```tsx
+import React from "react";
+import Counter from "./Counter";
+
+function App() {
+  return (
+    <div>
+      <Counter />
+    </div>
+  );
+}
+
+export default App;
+```
+
+---
+
+# 📌 Concepts appris
+
+✔ Création d’un projet React TypeScript
+✔ Typage des props avec interface
+✔ Typage du state
+✔ Utilisation de composants fonctionnels et class
+✔ Manipulation de state avec setState
+
+---
+
+# 🌐 API utilisée
+
+Le projet peut être étendu avec l’API :
+
+https://jsonplaceholder.typicode.com/users
+
+---
+
+# 🎯 Objectif final
+
+* Comprendre TypeScript dans React
+* Sécuriser les composants avec des types
+* Structurer un projet propre
+* Préparer des projets professionnels
